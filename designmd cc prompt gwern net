@@ -1,0 +1,456 @@
+---
+name: Gwern.net
+url: https://gwern.net/
+colors:
+  accent-red: '#bf1722'
+  background: '#ffffff'
+  text-primary: '#000000'
+  text-secondary: '#333333'
+  text-muted: '#888888'
+  text-light-gray: '#808080'
+  text-inverse: '#ffffff'
+  border-dark: '#000000'
+  border-light: '#c8c8c8'
+  surface-light: '#f8f8f8'
+  code-background: '#fafafa'
+  code-highlight-background: '#ffd'
+  code-highlight-border: '#000000'
+typography:
+  display:
+    family: 'Source Serif 4'
+    size: 30px
+    weight: 700
+    line-height: 1.2
+  heading-1:
+    family: 'Source Serif 4'
+    size: 30px
+    weight: 700
+    line-height: 1.2
+  heading-2:
+    family: 'Source Serif 4'
+    size: 20px
+    weight: 400
+    line-height: 1.5
+  body:
+    family: 'Source Serif 4'
+    size: 20px
+    weight: 400
+    line-height: 1.5
+  small:
+    family: 'Source Serif 4'
+    size: 15px
+    weight: 400
+    line-height: 1.5
+  caption:
+    family: 'Source Serif 4'
+    size: 14px
+    weight: 400
+    line-height: 1.5
+  code:
+    family: 'IBM Plex Mono'
+    size: 20px
+    weight: 400
+    line-height: 1.5
+spacing:
+  base: 4px
+  scale: [0, 4, 8, 12, 16, 20, 24, 32, 48]
+radius: {}
+elevation:
+  overlay: 2
+  toc: 20
+  popup: 10000
+  skip-link: 10001
+motion:
+  duration-fast: '0.05s'
+  duration-base: '0.1s'
+  duration-medium: '0.25s'
+  duration-slow: '1s'
+  easing-in: 'ease-in'
+  easing-out: 'ease-out'
+  easing-standard: 'ease'
+components:
+  text-button:
+    bg: '{colors.background}'
+    text: '{colors.text-primary}'
+    radius: '0px'
+    padding: '0px'
+    border-bottom: '1px dotted {colors.text-primary}'
+  link-standard:
+    text: '{colors.text-primary}'
+    text-decoration: 'underline dotted {colors.text-primary}'
+  input-text:
+    bg: '{colors.background}'
+    text: '{colors.text-primary}'
+    border: '1px solid {colors.border-light}'
+    padding: '8px 12px'
+    radius: '0px'
+---
+
+# Design System Inspired by Gwern.net
+
+## 1. Visual Theme & Atmosphere
+Gwern.net presents an academic, text-heavy aesthetic, prioritizing content and readability over modern UI embellishments. The design is characterized by a stark `#ffffff` background and dense `#000000` or `#333333` body text, primarily set in the `Source Serif 4` typeface at `20px`. The layout is wide and uncluttered, with a notable absence of rounded corners or shadows, contributing to a brutalist, functional feel. Interactive elements, such as navigation links and body text links, are distinguished by dotted underlines that transition to solid on hover, rather than color changes.
+
+The site's visual identity is defined by its commitment to typography and a minimalist approach to interaction. Key elements like the large "G" initial cap and the consistent use of monospace `IBM Plex Mono` for code blocks reinforce its academic nature. Motion is subtle, with `filter 0.25s` transitions for images and `transform 0.1s` for UI elements, avoiding flashy animations. An accent red, `#bf1722`, is reserved for high-visibility elements like the skip-to-content link, providing a sparse but impactful splash of color.
+
+Key Characteristics:
+-   `#ffffff` background with `#000000` and `#333333` text.
+-   `Source Serif 4` for primary content, `IBM Plex Mono` for code.
+-   Dotted underlines for links, transitioning to solid on hover.
+-   Sharp corners everywhere; no border-radius.
+-   Minimalist layout with generous vertical spacing.
+-   Subtle `0.25s` transitions for image filters.
+-   `#bf1722` accent for skip-to-content link.
+
+## 2. Color Palette & Roles
+Gwern.net employs a highly restrained color palette, primarily focusing on high-contrast neutrals to support its text-heavy content.
+
+-   **Accent Colors**
+    -   **accent-red** (`#bf1722`) — Used sparingly for high-visibility elements like the skip-to-content link background, providing a strong, singular accent.
+-   **Interactive**
+    -   **link** (`#000000`) — Standard color for all interactive text links, relying on underline style for differentiation.
+    -   **code-highlight-background** (`#ffd`) — Background color for highlighted lines within code blocks, offering a subtle visual cue.
+    -   **code-highlight-border** (`#000000`) — Border color for highlighted code lines, providing definition.
+-   **Neutral Scale**
+    -   **text-primary** (`#000000`) — Dominant text color for headings, main body content, and most UI elements.
+    -   **text-secondary** (`#333333`) — Used for secondary text, such as some body paragraphs and descriptive text.
+    -   **text-muted** (`#888888`) — Applied to less prominent text, like footnotes or helper text.
+    -   **text-light-gray** (`#808080`) — Used for epigraph quotation marks and other subtle text elements.
+    -   **text-inverse** (`#ffffff`) — Text color used on dark or accent backgrounds, such as the skip-to-content link.
+-   **Surface & Borders**
+    -   **background** (`#ffffff`) — The primary page background color.
+    -   **surface-light** (`#f8f8f8`) — Used for subtle background variations, such as blockquotes.
+    -   **border-light** (`#c8c8c8`) — Light border color for elements like pre-formatted blocks or subtle dividers.
+    -   **border-dark** (`#000000`) — Darker border color, used for elements like table scrollbars.
+
+## 3. Typography Rules
+-   **Font Family**:
+    -   Primary content: `'Source Serif 4'`, `'Source Sans 3'`, `'Lucida Sans Unicode'`, `'Helvetica'`, `'Trebuchet MS'`, `sans-serif`, `'Noto Emoji'`, `'Quivira'`
+    -   Monospace: `'IBM Plex Mono'`, `monospace`
+-   **Hierarchy**:
+    -   **Display/H1**: `Source Serif 4` `30px` `700` · line-height `1.2` · tracking `none` · Used for major section titles and primary headings.
+    -   **H2**: `Source Serif 4` `20px` `400` · line-height `1.5` · tracking `none` · Used for sub-sections like "NEWEST" and "POPULAR" lists.
+    -   **Body**: `Source Serif 4` `20px` `400` · line-height `1.5` · tracking `none` · The default text size for main content paragraphs.
+    -   **Small**: `Source Serif 4` `15px` `400` · line-height `1.5` · tracking `none` · Used for smaller annotations or secondary information.
+    -   **Caption**: `Source Serif 4` `14px` `400` · line-height `1.5` · tracking `none` · Used for image captions or fine print (inferred from `14px` size).
+    -   **Code/Mono**: `IBM Plex Mono` `20px` `400` · line-height `1.5` · tracking `none` · Dedicated monospace font for all code examples and technical snippets.
+-   **Principles**
+    -   **Serif-First Readability**: The primary reliance on `Source Serif 4` ensures high readability for extensive textual content.
+    -   **Minimalist Hierarchy**: Type hierarchy is established through size and weight variations, but remains subtle to avoid visual distraction.
+    -   **Functional Monospace**: `IBM Plex Mono` is strictly used for code, providing clear distinction and consistent formatting for technical content.
+    -   **Precise Line-Height**: Line heights are carefully set to optimize text density and legibility for long-form reading.
+    -   **Underline for Interaction**: Link interaction is primarily indicated by changes in underline style rather than color.
+
+## 4. Component Stylings
+
+### Buttons
+Buttons on Gwern.net are primarily text-based, resembling interactive links rather than traditional solid buttons, maintaining the site's minimalist aesthetic.
+
+#### Text Button (Navigation)
+These buttons appear in the top navigation, acting as primary site links. They feature a dotted underline that becomes solid on hover, with no background change.
+
+```css
+.text-button { /* Based on #navbar a */
+  background-color: var(--color-background, #ffffff);
+  color: var(--color-text-primary, #000000);
+  font-family: var(--typography-body-family, 'Source Serif 4');
+  font-size: var(--typography-body-size, 20px);
+  font-weight: var(--typography-body-weight, 400);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-text-primary, #000000);
+  transition: border-bottom-style var(--motion-duration-base, 0.1s) var(--motion-easing-in, ease-in);
+}
+
+.text-button:hover {
+  border-bottom-style: solid;
+  color: var(--color-text-primary, #000000); /* var(--GW-nav-header-link-hover-color) resolves to #000 */
+}
+
+.text-button:active { /* inferred from screenshot */
+  border-bottom-style: solid;
+  color: var(--color-text-primary, #000000);
+}
+
+.text-button:disabled { /* inferred from screenshot */
+  color: var(--color-text-muted, #888888);
+  cursor: default;
+}
+```
+
+#### Mode Toggle Button
+These are small text buttons used for toggling display modes (e.g., Dark/Light). They are simple text labels that respond with a subtle transform on active state.
+
+```css
+.mode-toggle-button { /* Based on .mode-selector button */
+  background-color: var(--color-background, #ffffff);
+  color: var(--color-text-primary, #000000);
+  font-family: var(--typography-body-family, 'Source Serif 4');
+  font-size: var(--typography-body-size, 20px);
+  font-weight: var(--typography-body-weight, 400);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: opacity var(--motion-duration-base, 0.1s) var(--motion-easing-standard, ease);
+}
+
+.mode-toggle-button:hover { /* inferred from screenshot */
+  opacity: 0.8;
+}
+
+.mode-toggle-button:active .label { /* Based on .mode-selector-inline button:not(:disabled):active .label */
+  transform: translateY(2px);
+  transition: transform var(--motion-duration-fast, 0.05s) var(--motion-easing-standard, ease);
+}
+
+.mode-toggle-button:disabled { /* Based on .mode-selector button:disabled */
+  color: var(--color-text-muted, #888888); /* var(--GW-page-toolbar-button-disabled-text-color) resolves to #ccc (inferred to #888888 for consistency) */
+  cursor: default;
+}
+```
+
+### Cards & Containers
+The design system does not feature traditional cards with shadows or distinct backgrounds. Content is typically presented directly on the page background within logical sections.
+
+#### Content Block
+Standard content sections, such as lists of essays, are presented as simple blocks with no specific card styling.
+
+```css
+.content-block { /* Based on section.block */
+  background-color: var(--color-background, #ffffff);
+  color: var(--color-text-primary, #000000);
+  padding: var(--spacing-scale-0, 0);
+  border: none;
+  border-radius: 0;
+  /* No hover state observed for general content blocks */
+  transition: none;
+}
+```
+
+### Inputs & Forms
+Input fields are not prominently featured in the provided screenshot, but a standard text input would follow the site's minimalist, high-contrast aesthetic.
+
+#### Text Input
+A basic text input field with a subtle border and no rounded corners.
+
+```css
+.text-input { /* inferred from screenshot */
+  background-color: var(--color-background, #ffffff);
+  color: var(--color-text-primary, #000000);
+  font-family: var(--typography-body-family, 'Source Serif 4');
+  font-size: var(--typography-body-size, 20px);
+  font-weight: var(--typography-body-weight, 400);
+  padding: var(--spacing-scale-8, 8px) var(--spacing-scale-12, 12px);
+  border: 1px solid var(--color-border-light, #c8c8c8);
+  border-radius: 0;
+  transition: border-color var(--motion-duration-base, 0.1s) var(--motion-easing-in, ease-in);
+}
+
+.text-input:focus {
+  border-color: var(--color-text-primary, #000000); /* inferred from screenshot */
+  outline: 2px solid var(--color-text-primary, #000000); /* inferred from screenshot */
+  outline-offset: 1px; /* inferred from screenshot */
+}
+
+.text-input:disabled {
+  background-color: var(--color-surface-light, #f8f8f8); /* inferred from screenshot */
+  color: var(--color-text-muted, #888888); /* inferred from screenshot */
+  cursor: not-allowed;
+}
+```
+
+#### Form Label
+Labels for form fields would be simple text, typically smaller than body text.
+
+```css
+.form-label { /* inferred from screenshot */
+  color: var(--color-text-secondary, #333333);
+  font-family: var(--typography-small-family, 'Source Serif 4');
+  font-size: var(--typography-small-size, 15px);
+  font-weight: var(--typography-small-weight, 400);
+  line-height: var(--typography-small-line-height, 1.5);
+  padding: 0;
+}
+```
+
+### Navigation
+
+#### Top Navigation Bar
+The main navigation bar at the top of the page.
+
+```css
+.top-nav-bar { /* Based on #navbar */
+  background-color: var(--color-background, #ffffff);
+  padding: var(--spacing-scale-24, 24px) var(--spacing-scale-0, 0);
+  border-bottom: 1px dotted var(--color-border-light, #c8c8c8); /* inferred from screenshot */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+```
+
+#### Navigation Link
+Navigation links are the same as `Text Button (Navigation)`.
+
+```css
+.nav-link { /* Based on #navigation a */
+  background-color: var(--color-background, #ffffff);
+  color: var(--color-text-primary, #000000);
+  font-family: var(--typography-body-family, 'Source Serif 4');
+  font-size: var(--typography-body-size, 20px);
+  font-weight: var(--typography-body-weight, 400);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-text-primary, #000000);
+  transition: border-bottom-style var(--motion-duration-base, 0.1s) var(--motion-easing-in, ease-in);
+}
+
+.nav-link:hover { /* Based on #navigation a:hover */
+  border-bottom-style: solid;
+  color: var(--color-text-primary, #000000); /* var(--GW-body-link-color) resolves to #000 */
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] { /* inferred from screenshot */
+  border-bottom-style: solid;
+  color: var(--color-text-primary, #000000);
+  font-weight: var(--typography-heading-2-weight, 400); /* Active state might imply slightly bolder, but keeping consistent with base for this site*/
+}
+```
+
+### Links
+
+#### Standard Link
+Links within the main body text are underlined with a dotted style, which becomes solid on hover.
+
+```css
+.standard-link { /* Based on a element in markdownBody */
+  color: var(--color-text-primary, #000000);
+  text-decoration: underline dotted var(--color-text-primary, #000000);
+  transition: text-decoration-style var(--motion-duration-base, 0.1s) var(--motion-easing-in, ease-in); /* inferred from screenshot */
+}
+
+.standard-link:hover {
+  text-decoration-style: solid;
+  color: var(--color-text-primary, #000000);
+}
+
+.standard-link:visited { /* inferred from screenshot */
+  color: var(--color-text-primary, #000000); /* No distinct visited color observed */
+}
+```
+
+### Badges
+(none observed in source)
+
+## 5. Layout Principles
+-   **Spacing System**: The site utilizes a granular spacing system based on a `4px` unit, providing precise control over element separation.
+    -   Base `4px` → `0`, `4`, `8`, `12`, `16`, `20`, `24`, `32`, `48`
+    -   **Usage Context**:
+        -   `0px`: For tight alignments or direct content adjacency.
+        -   `4px`: Minimal inline gaps, very small component internal spacing.
+        -   `8px`: Spacing between list items, small vertical gaps.
+        -   `12px`: Gaps between form elements or related content.
+        -   `16px`: Standard paragraph separation, minor vertical breaks.
+        -   `20px`: Corresponds to the base font size, used for consistent line-height-related spacing.
+        -   `24px`: Section padding, moderate vertical spacing between content blocks.
+        -   `32px`: Larger vertical breaks between distinct content areas.
+        -   `48px`: Major section separation, generous top/bottom padding for main content areas.
+-   **Grid & Container** *(Suggested — not measured)*: _Note: container widths and column counts are not extracted from the source. The values below are reasonable defaults inferred from the visible layout density._
+    -   Max Width: `1000px` (inferred from screenshot)
+    -   Columns: `1` (main content area is a single column)
+    -   Gutter: `32px` (inferred from screenshot)
+    -   Section Padding: `48px 0` (inferred from screenshot)
+-   **Whitespace Philosophy**: Gwern.net employs ample vertical whitespace to enhance readability and reduce cognitive load for its dense textual content. Horizontal spacing is more constrained, allowing for a wide, immersive reading experience without excessive line lengths. The overall approach emphasizes a clean, academic presentation.
+-   **Border Radius Scale**: The design system strictly adheres to `0px` border-radius across all elements, contributing to its sharp, brutalist aesthetic. No rounded corners are observed or used.
+
+## 6. Depth & Elevation
+The Gwern.net design system is predominantly flat, with minimal use of shadows. Elevation is primarily managed through z-index for stacking context rather than visual depth.
+
+-   **Flat (z-0)**: `none` — Default for most content blocks and static page elements.
+-   **Interactive (z-1)**: `none` — Used for small interactive elements like the TOC collapse buttons.
+-   **Overlay (z-2)**: `none` — For overlays such as the `image-focus-overlay`.
+-   **Help Overlay (z-3)**: `none` — For hidden help overlays that appear on demand.
+-   **TOC Sidebar (z-20)**: `none` — For the Table of Contents sidebar, which floats above main content.
+-   **UI Elements Container (z-9999)**: `none` — A high z-index for a general container of various UI elements.
+-   **Popup Container (z-10000)**: `none` — Dedicated for pop-up windows to ensure they appear above all other content.
+-   **Skip Link (z-10001)**: `none` — The highest z-index, ensuring the skip-to-content link is always accessible at the top layer.
+
+**Shadow Philosophy**: The design system explicitly avoids shadows for general UI elements, reinforcing a flat, content-centric aesthetic. Visual separation and hierarchy are achieved through high-contrast typography, clear borders, and generous whitespace, rather than simulated depth. Shadows are only implicitly used for specific interactive states, like a subtle `box-shadow` on code lines on hover, but are not a core part of the elevation strategy.
+
+## 7. Do's and Don'ts
+
+### Do's
+-   Use `Source Serif 4` at `20px` `400` for primary body text on `#ffffff` for optimal readability.
+-   Ensure all interactive links use a dotted underline in their base state and a solid underline on `:hover`.
+-   Maintain a clear visual hierarchy by using `Source Serif 4` `30px` `700` for main section headings.
+-   Use `#bf1722` exclusively for high-priority accent elements, like the skip-to-content link background.
+-   Apply the `4px` spacing base, using `16px` for paragraph separation and `48px` for major section breaks.
+-   Employ `IBM Plex Mono` `20px` `400` for all code blocks to distinguish them clearly from prose.
+-   Ensure `#333333` body text on `#ffffff` background maintains a contrast ratio of `12.63:1`, passing AAA.
+-   Use `#ffd` as background color for code line highlights, bordered by `#000000`.
+-   Ensure `#000000` text on `#ffffff` background maintains a contrast ratio of `21:1`, passing AAA.
+
+### Don'ts
+-   Avoid introducing rounded corners; all elements should maintain sharp `0px` border-radius.
+-   Do not use shadows for general content blocks; rely on borders or spacing for separation.
+-   Do not deviate from the `Source Serif 4` and `Source Sans 3` families for main content and UI text.
+-   Never use `#cccccc` text on `#ffffff` background, as its `1.61:1` ratio fails WCAG AA.
+-   Do not use arbitrary spacing values; stick strictly to the `[0, 4, 8, 12, 16, 20, 24, 32, 48]px` scale.
+-   Avoid using `#bf1722` for primary text or general UI elements; it is reserved for accents.
+-   Do not apply `transform: scale(0.975)` or `rotateZ(45deg)` to elements other than images or copy links on `:active`.
+-   Do not use `opacity: 0.4` for disabled states unless specifically for slideshow buttons.
+
+## 8. Responsive Behavior *(Suggested — not measured)*
+_Note: breakpoints below are industry-standard recommendations, not measurements from the source. Adjust to the brand's actual media queries when implementing._
+
+-   **Suggested Breakpoints**:
+    -   **Mobile Small** (~375px): Content reflows to single column, body typography scales to `18px`.
+    -   **Mobile Large** (~649px): Navigation collapses to a hamburger menu, main content adapts.
+    -   **Tablet** (~900px): Sidebar content may stack below main content, larger touch targets.
+    -   **Desktop** (~1180px): Full navigation, main content width expands to `1000px`.
+    -   **Desktop Large** (~1761px): Increased content width, more generous `48px` section spacing.
+-   **Touch Targets**:
+    -   Interactive elements should maintain a minimum touch target size of `44px` (inferred).
+    -   Ensure at least `8px` of clear space between adjacent touch targets (inferred).
+-   **Collapsing Strategy**:
+    -   Navigation: Top navigation links collapse into a hamburger menu on screens smaller than `649px`.
+    -   Cards: Content blocks reflow vertically, maintaining generous `24px` vertical spacing.
+    -   Typography: Body text may scale down to `18px` on mobile for better fit and readability.
+    -   Padding: Horizontal padding may decrease to `16px` on mobile devices to optimize screen usage.
+    -   Forms: Input fields stack vertically, labels remain above their respective inputs for clarity.
+    -   Spacing: Larger `48px` vertical spacing reduces to `24px` on mobile to conserve vertical space.
+
+## 9. Agent Prompt Guide
+-   **Quick Color Reference**
+    -   accent-red: `#bf1722`
+    -   background: `#ffffff`
+    -   text-primary: `#000000`
+    -   text-secondary: `#333333`
+    -   text-muted: `#888888`
+    -   text-light-gray: `#808080`
+    -   text-inverse: `#ffffff`
+    -   border-dark: `#000000`
+    -   border-light: `#c8c8c8`
+    -   surface-light: `#f8f8f8`
+    -   code-background: `#fafafa`
+    -   code-highlight-background: `#ffd`
+    -   code-highlight-border: `#000000`
+-   **Iteration Guide**
+    1.  Always use `Source Serif 4` for body text and headings, `IBM Plex Mono` for code.
+    2.  Set primary body text at `20px` `400` with `1.5` line-height.
+    3.  All interactive links must have a dotted underline in base state, solid on `:hover`.
+    4.  Utilize `0px` border-radius for all UI elements and containers.
+    5.  Apply the `4px` spacing scale for all layout and component spacing.
+    6.  Primary navigation links should use `20px` `400` `Source Serif 4` with a dotted underline.
+    7.  Input fields should have a `1px solid #c8c8c8` border and `0px` border-radius.
+    8.  Focus states for inputs should use a `2px solid #000000` outline.
+    9.  The `accent-red` (`#bf1722`) is reserved for the skip-to-content link background.
+    10. Maintain a flat design; avoid shadows on cards or general content blocks.
+    11. Ensure `#333333` on `#ffffff` text contrast is always AAA (`12.63:1`).
+    12. On mobile, collapse top navigation into a hamburger menu at `649px` breakpoint.
