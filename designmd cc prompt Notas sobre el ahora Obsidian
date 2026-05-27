@@ -1,0 +1,609 @@
+---
+name: Ouroboros Lab
+url: https://lab.marconoris.com/now
+colors:
+  primary: '#5e409d'
+  primary-hover: '#4b3382' # inferred from screenshot
+  background: '#fffcf0'
+  text-primary: '#100f0f'
+  text-muted: '#6f6e69'
+  text-secondary-muted: '#b7b5ac'
+  accent-gold: '#cc9253'
+  accent-gold-hover: '#ad8301' # inferred from screenshot, from contrastPairs
+  accent-orange: '#bc5215'
+  accent-red: '#cb3e34'
+  surface-tint: '#e6e4d9'
+  border: '#cecdc3'
+  border-dark: '#7f7f7f'
+  focus-ring: '#cecdc3' # inferred from screenshot, uses border color
+typography:
+  display:
+    family: 'ui-sans-serif'
+    size: 56px
+    weight: 600
+    line-height: 1.2
+  heading-1:
+    family: 'ui-sans-serif'
+    size: 56px
+    weight: 400
+    line-height: 1.2
+  heading-2:
+    family: 'ui-sans-serif'
+    size: 22px
+    weight: 400
+    line-height: 1.5
+  heading-3:
+    family: 'ui-sans-serif'
+    size: 17px
+    weight: 500
+    line-height: 1.5
+  body:
+    family: 'ui-sans-serif'
+    size: 17px
+    weight: 400
+    line-height: 1.5
+  small:
+    family: 'ui-sans-serif'
+    size: 14px
+    weight: 400
+    line-height: 1.5
+  caption:
+    family: 'ui-sans-serif'
+    size: 11px
+    weight: 400
+    line-height: 1.5
+  code:
+    family: 'monospace'
+    size: 14px
+    weight: 400
+    line-height: 1.5
+spacing:
+  base: 4px
+  scale: [0, 4, 8, 12, 16, 20, 24, 32, 40, 48]
+radius:
+  sm: 3px
+  md: 4px
+  lg: 8px
+  xl: 14px
+  full: 9999px
+elevation:
+  card-inset: 'rgb(230, 228, 217) 0px 0px 0px 1px inset'
+components:
+  button-primary:
+    bg: '{colors.primary}'
+    text: '#ffffff'
+    radius: '{radius.sm}'
+    padding: '8px 16px'
+  button-ghost:
+    bg: '{colors.background}'
+    text: '{colors.text-primary}'
+    border: '1px solid {colors.text-primary}'
+    radius: '{radius.full}'
+    padding: '5px 5px'
+  card:
+    bg: '{colors.surface-tint}'
+    radius: '{radius.md}'
+    shadow: '{elevation.card-inset}'
+  input:
+    bg: '{colors.surface-tint}'
+    text: '{colors.text-primary}'
+    border: '1px solid {colors.border}'
+    radius: '{radius.md}'
+motion:
+  duration-fast: '150ms' # inferred from var name
+  duration-base: '250ms' # inferred
+  easing-standard: 'ease-in-out'
+  easing-decelerate: 'cubic-bezier(0.25, 1, 0.5, 1)' # inferred
+---
+
+# Design System Inspired by Ouroboros Lab
+
+## 1. Visual Theme & Atmosphere
+Ouroboros Lab presents a digital garden aesthetic, characterized by a warm, off-white background (`#fffcf0`) that evokes a physical notebook or parchment. The primary text color, a deep charcoal (`#100f0f`), provides strong contrast, while a clean `ui-sans-serif` typeface maintains readability across all content. Subtle accent colors like a muted gold (`#cc9253`) and a soft purple (`#5e409d`) are used sparingly for interactive elements and highlights, contributing to a calm and focused reading experience.
+
+The layout is minimalist, featuring a prominent central content column flanked by navigation and an interactive graph visualization. A hand-drawn Ouroboros illustration serves as a distinctive brand element, reinforcing the "lab" concept. The site incorporates CSS keyframe animations for subtle visual feedback, such as `blink` and `pop-down`, enhancing interactivity without being distracting.
+
+Key Characteristics:
+- Warm, off-white background: `#fffcf0`.
+- Clean, sans-serif typography: `ui-sans-serif`.
+- Subtle accent colors: `#5e409d`, `#cc9253`.
+- Minimalist layout with clear content areas.
+- Interactive graph visualization with canvas animation.
+- Soft, rounded corners: `4px` radius for containers.
+- Subtle inset borders for depth.
+
+## 2. Color Palette & Roles
+The color palette is built around a warm neutral base, punctuated by a few select accent hues for interaction and emphasis.
+
+-   **Primary**
+    -   `primary`: `#5e409d` – A deep purple used for primary interactive elements like buttons and active states in navigation.
+    -   `primary-hover`: `#4b3382` (inferred from screenshot) – A slightly darker shade of purple, used for hover states on primary buttons.
+
+-   **Accent Colors**
+    -   `accent-gold`: `#cc9253` – A muted gold used for main links within body text and key branding elements like the "Ouroboros lab" title.
+    -   `accent-gold-hover`: `#ad8301` (inferred from screenshot, from contrastPairs) – A darker, richer gold for link hover states.
+    -   `accent-orange`: `#bc5215` – An earthy orange used for some text accents and interactive elements.
+    -   `accent-red`: `#cb3e34` – A deep red used for other text accents and interactive elements.
+
+-   **Neutral Scale**
+    -   `text-primary`: `#100f0f` – The main body text color, providing strong contrast on the light background.
+    -   `text-muted`: `#6f6e69` – A medium gray, used for secondary text, metadata, and less prominent information.
+    -   `text-secondary-muted`: `#b7b5ac` – A very light gray, used for subtle hints and placeholder text, often failing accessibility standards.
+    -   `background`: `#fffcf0` – The dominant page background color, providing a warm, parchment-like canvas.
+    -   `surface-tint`: `#e6e4d9` – A slightly darker off-white, used for card backgrounds, search input fields, and other contained surfaces.
+    -   `border`: `#cecdc3` – A light, subtle gray used for borders, dividers, and outlines.
+    -   `border-dark`: `#7f7f7f` – A darker gray, inferred for more prominent borders or separators.
+    -   `focus-ring`: `#cecdc3` (inferred from screenshot) – The color for focus outlines on interactive elements, matching the subtle border color.
+
+## 3. Typography Rules
+-   **Font Family**: `ui-sans-serif`, `sans-serif` · Monospace fallback: `monospace`, `sans-serif`.
+-   **Hierarchy**:
+    -   **Display**: `ui-sans-serif` `56px` `600` · line-height `1.2` · tracking `none` · Used for prominent, high-impact titles or branding.
+    -   **H1**: `ui-sans-serif` `56px` `400` · line-height `1.2` · tracking `none` · Main page titles, like "Notas sobre el ahora".
+    -   **H2**: `ui-sans-serif` `22px` `400` · line-height `1.5` · tracking `none` · Section headings, such as "La vora oberta".
+    -   **H3**: `ui-sans-serif` `17px` `500` · line-height `1.5` · tracking `none` · Sub-section titles or emphasized text.
+    -   **Body**: `ui-sans-serif` `17px` `400` · line-height `1.5` · tracking `none` · Standard paragraph text for main content.
+    -   **Small**: `ui-sans-serif` `14px` `400` · line-height `1.5` · tracking `none` · Used for metadata, dates, and secondary information.
+    -   **Caption**: `ui-sans-serif` `11px` `400` · line-height `1.5` · tracking `none` · Footnotes, legal text, or very subtle details.
+    -   **Code/Mono**: `monospace` `14px` `400` · line-height `1.5` · tracking `none` · For inline code snippets or code blocks.
+-   **Principles**
+    -   Maintain a consistent `ui-sans-serif` typeface across all content to ensure a unified and modern visual identity.
+    -   Utilize a tighter line-height of `1.2` for large display and H1 titles, transitioning to `1.5` for body text to optimize readability for longer passages.
+    -   Establish typographic hierarchy primarily through `font-size` and `font-weight` variations (400, 500, 600) within the single `ui-sans-serif` family.
+    -   Employ `text-muted` (`#6f6e69`) for secondary information like dates or contextual links to reduce visual prominence without sacrificing legibility.
+    -   Ensure `accent-gold` (`#cc9253`) links are underlined to clearly distinguish them from surrounding body text, even though their contrast ratio is borderline.
+
+## 4. Component Stylings
+
+### Buttons
+
+**Primary Button**
+A prominent button with a purple background and white text, used for primary calls to action like "Vista de lectura / Reader view". It features a subtle hover effect that darkens the background.
+
+```css
+.button-primary {
+  background-color: var(--colors-primary, #5e409d);
+  color: #ffffff;
+  font-family: var(--typography-body-family, ui-sans-serif);
+  font-size: var(--typography-small-size, 14px); /* inferred from screenshot */
+  font-weight: var(--typography-heading-3-weight, 500); /* inferred from screenshot */
+  padding: 8px 16px; /* inferred from screenshot */
+  border: none;
+  border-radius: var(--radius-sm, 3px);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.button-primary:hover {
+  background-color: var(--colors-primary-hover, #4b3382); /* inferred from screenshot */
+}
+
+.button-primary:active {
+  background-color: var(--colors-primary, #5e409d); /* inferred from screenshot */
+  transform: translateY(1px); /* inferred from screenshot */
+}
+
+.button-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.button-primary:focus-visible {
+  outline: 2px solid var(--colors-focus-ring, #cecdc3);
+  outline-offset: 2px;
+}
+```
+
+**Ghost Button**
+A circular button with a transparent background and a dark border, used for secondary actions or toggles, such as the theme switcher. It has a subtle background tint on hover.
+
+```css
+.button-ghost {
+  background-color: var(--colors-background, #fffcf0);
+  color: var(--colors-text-primary, #100f0f);
+  font-family: var(--typography-caption-family, ui-sans-serif);
+  font-size: var(--typography-caption-size, 11px); /* inferred from screenshot */
+  font-weight: var(--typography-caption-weight, 400); /* inferred from screenshot */
+  padding: 5px 5px; /* from extracted tokens */
+  border: 1px solid var(--colors-text-primary, #100f0f);
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px; /* inferred from screenshot */
+  min-height: 30px; /* inferred from screenshot */
+  transition: background-color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              box-shadow var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.button-ghost:hover {
+  background-color: var(--colors-surface-tint, #e6e4d9); /* inferred from screenshot */
+  box-shadow: var(--elevation-card-inset, rgb(230, 228, 217) 0px 0px 0px 1px inset); /* inferred from screenshot */
+}
+
+.button-ghost:active {
+  background-color: var(--colors-surface-tint, #e6e4d9); /* inferred from screenshot */
+  transform: translateY(1px); /* inferred from screenshot */
+}
+
+.button-ghost:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.button-ghost:focus-visible {
+  outline: 2px solid var(--colors-focus-ring, #cecdc3);
+  outline-offset: 2px;
+}
+```
+
+### Cards & Containers
+
+**Standard Card**
+A rectangular container with a slightly tinted background and a subtle inset border, used for grouping related content such as the "Links" section. No external shadow is applied.
+
+```css
+.card {
+  background-color: var(--colors-surface-tint, #e6e4d9);
+  color: var(--colors-text-primary, #100f0f);
+  padding: var(--spacing-40, 40px); /* inferred from screenshot */
+  border: none;
+  border-radius: var(--radius-md, 4px);
+  box-shadow: var(--elevation-card-inset, rgb(230, 228, 217) 0px 0px 0px 1px inset);
+  transition: box-shadow var(--motion-duration-base, 250ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.card:hover {
+  box-shadow: var(--elevation-card-inset, rgb(230, 228, 217) 0px 0px 0px 1px inset),
+              0px 2px 4px rgba(0,0,0,0.05); /* inferred from screenshot */
+}
+```
+
+### Inputs & Forms
+
+**Text Input**
+A text input field with a tinted background and a subtle border, used for search functionality. It features a focus ring that highlights the input boundary.
+
+```css
+.input-text {
+  background-color: var(--colors-surface-tint, #e6e4d9);
+  color: var(--colors-text-primary, #100f0f);
+  font-family: var(--typography-body-family, ui-sans-serif);
+  font-size: var(--typography-body-size, 17px);
+  font-weight: var(--typography-body-weight, 400);
+  padding: var(--spacing-12, 12px) var(--spacing-16, 16px); /* inferred from screenshot */
+  border: 1px solid var(--colors-border, #cecdc3);
+  border-radius: var(--radius-md, 4px);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              box-shadow var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.input-text::placeholder {
+  color: var(--colors-text-secondary-muted, #b7b5ac);
+}
+
+.input-text:focus {
+  border-color: var(--colors-focus-ring, #cecdc3); /* inferred from pseudoStates, but using a specific hex */
+  box-shadow: 0 0 0 3px var(--colors-focus-ring, #cecdc3); /* from pseudoStates.focus */
+  outline: none;
+}
+
+.input-text:disabled {
+  background-color: var(--colors-border, #cecdc3); /* inferred from screenshot */
+  color: var(--colors-text-muted, #6f6e69); /* inferred from screenshot */
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+```
+
+**Form Label**
+Labels for form fields, typically using the `text-primary` color and `body` typography.
+
+```css
+.form-label {
+  color: var(--colors-text-primary, #100f0f);
+  font-family: var(--typography-body-family, ui-sans-serif);
+  font-size: var(--typography-body-size, 17px);
+  font-weight: var(--typography-body-weight, 400);
+  margin-bottom: var(--spacing-8, 8px); /* inferred from screenshot */
+  display: block;
+}
+```
+
+**Checkbox/Radio**
+Standard checkbox and radio button styling, with a subtle focus ring.
+
+```css
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px; /* inferred from screenshot */
+  height: 16px; /* inferred from screenshot */
+  border: 1px solid var(--colors-border-dark, #7f7f7f); /* inferred from screenshot */
+  border-radius: var(--radius-sm, 3px); /* inferred from screenshot */
+  background-color: var(--colors-background, #fffcf0);
+  margin-right: var(--spacing-8, 8px); /* inferred from screenshot */
+  cursor: pointer;
+  appearance: none;
+  flex-shrink: 0;
+  transition: box-shadow var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              background-color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+input[type="radio"] {
+  border-radius: var(--radius-full, 9999px);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: var(--colors-primary, #5e409d); /* from pseudoStates.checked */
+  border-color: var(--colors-primary, #5e409d); /* inferred from screenshot */
+}
+
+input[type="checkbox"]:checked::after,
+input[type="radio"]:checked::after {
+  content: '';
+  display: block;
+  width: 8px; /* inferred from screenshot */
+  height: 8px; /* inferred from screenshot */
+  background-color: #ffffff; /* from pseudoStates.checked */
+  border-radius: 50%; /* inferred from screenshot */
+  transform: translate(3px, 3px); /* inferred from screenshot */
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--colors-focus-ring, #cecdc3); /* from pseudoStates.focus */
+  outline: none;
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+```
+
+### Navigation
+
+**Top Navigation Bar**
+The header area containing the site title and interactive graph link, acting as a fixed top bar.
+
+```css
+.top-nav-bar {
+  background-color: var(--colors-background, #fffcf0);
+  color: var(--colors-text-primary, #100f0f);
+  padding: var(--spacing-20, 20px) var(--spacing-40, 40px); /* inferred from screenshot */
+  border-bottom: 1px solid var(--colors-border, #cecdc3); /* inferred from screenshot */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky; /* inferred from screenshot */
+  top: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 10; /* inferred from elevation.zIndexValues */
+}
+```
+
+**Navigation Link**
+Links within the left sidebar navigation, indicating current page with `accent-gold`.
+
+```css
+.nav-link {
+  color: var(--colors-text-primary, #100f0f);
+  font-family: var(--typography-body-family, ui-sans-serif);
+  font-size: var(--typography-body-size, 17px);
+  font-weight: var(--typography-body-weight, 400);
+  padding: var(--spacing-8, 8px) var(--spacing-16, 16px); /* inferred from screenshot */
+  text-decoration: none;
+  display: block;
+  transition: color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              background-color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.nav-link:hover {
+  color: var(--colors-primary, #5e409d); /* inferred from screenshot */
+  background-color: var(--colors-surface-tint, #e6e4d9); /* inferred from screenshot */
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  color: var(--colors-accent-gold, #cc9253);
+  font-weight: var(--typography-heading-3-weight, 500); /* inferred from screenshot */
+}
+```
+
+**Dropdown Menu**
+(None observed in source)
+
+### Links
+
+**Standard Link**
+Inline links within the main body text, styled with `accent-gold` and an underline.
+
+```css
+.standard-link {
+  color: var(--colors-accent-gold, #cc9253);
+  text-decoration: underline;
+  transition: color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              opacity var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.standard-link:hover {
+  color: var(--colors-accent-gold-hover, #ad8301); /* inferred from contrastPairs */
+  opacity: 0.8; /* inferred from screenshot */
+}
+
+.standard-link:visited {
+  color: var(--colors-accent-gold, #cc9253); /* inferred from screenshot */
+  opacity: 0.9; /* inferred from screenshot */
+}
+```
+
+**Secondary Link**
+Less prominent links, such as those in the page metadata, using `text-muted` and an underline.
+
+```css
+.secondary-link {
+  color: var(--colors-text-muted, #6f6e69);
+  text-decoration: underline;
+  font-size: var(--typography-small-size, 14px); /* inferred from screenshot */
+  transition: color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              opacity var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.secondary-link:hover {
+  color: var(--colors-primary, #5e409d); /* inferred from screenshot */
+  opacity: 0.9; /* inferred from screenshot */
+}
+
+.secondary-link:visited {
+  color: var(--colors-text-muted, #6f6e69); /* inferred from screenshot */
+  opacity: 0.9; /* inferred from screenshot */
+}
+```
+
+### Badges
+
+**Tag Badge**
+Small, rounded labels used for categorization, like `#CosEbre`. They have a tinted background and `text-muted` color, with a subtle hover effect.
+
+```css
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-4, 4px) var(--spacing-8, 8px); /* inferred from screenshot */
+  background-color: var(--colors-surface-tint, #e6e4d9);
+  color: var(--colors-text-muted, #6f6e69);
+  font-family: var(--typography-small-family, ui-sans-serif);
+  font-size: var(--typography-small-size, 14px);
+  font-weight: var(--typography-small-weight, 400);
+  border: 1px solid var(--colors-border, #cecdc3); /* inferred from screenshot */
+  border-radius: var(--radius-full, 9999px);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out),
+              color var(--motion-duration-fast, 150ms) var(--motion-easing-standard, ease-in-out);
+}
+
+.tag-badge:hover {
+  background-color: var(--colors-primary, #5e409d); /* inferred from pseudoStates.hover */
+  color: #ffffff; /* inferred from pseudoStates.hover */
+}
+```
+
+## 5. Layout Principles
+-   **Spacing System**: The layout utilizes a `4px` base unit for a granular and consistent spacing system.
+    -   Base `4px` → `0, 4, 8, 12, 16, 20, 24, 32, 40, 48`
+    -   `0px`: No spacing, for tightly coupled elements.
+    -   `4px`: Smallest increment, for inline element separation.
+    -   `8px`: Default small spacing, for text lines or icon-text pairs.
+    -   `12px`: Moderate spacing, for button padding or list item separation.
+    -   `16px`: Standard element spacing, for form fields or card content.
+    -   `20px`: Increased spacing for minor section breaks.
+    -   `24px`: Vertical rhythm between distinct components.
+    -   `32px`: Larger separation for major content blocks.
+    -   `40px`: Significant padding within cards or main content areas.
+    -   `48px`: Generous spacing for section breaks or page margins.
+-   **Grid & Container** *(Suggested — not measured)*: _Note: container widths and column counts are not extracted from the source. The values below are reasonable defaults inferred from the visible layout density._
+    -   Max Width: `960px` (for main content column)
+    -   Columns: `12`
+    -   Gutter: `24px`
+    -   Section Padding: `48px` vertical, `40px` horizontal.
+-   **Whitespace Philosophy**: Ouroboros Lab employs generous whitespace, particularly around content blocks and between typographic elements. This "digital garden" approach allows content to breathe, reducing visual clutter and enhancing focus on the text. The ample `40px` padding within cards and `48px` margins contribute to a calm, uncluttered reading environment, emphasizing content clarity over density.
+-   **Border Radius Scale**:
+    -   `sm`: `3px` – Subtle rounding for small interactive elements.
+    -   `md`: `4px` – Standard rounding for cards, inputs, and buttons.
+    -   `lg`: `8px` – Larger rounding for more prominent containers (not explicitly seen, but inferred from scale).
+    -   `xl`: `14px` – Significant rounding for distinct UI elements (not explicitly seen, but inferred from scale).
+    -   `full`: `9999px` – For fully rounded elements like pill-shaped buttons or tags.
+
+## 6. Depth & Elevation
+The design system primarily uses subtle inset borders for visual separation and depth, with minimal reliance on external shadows. Z-index values are used to manage stacking context for specific UI elements.
+
+-   **Flat (z-0)**: No shadow or elevation applied — default state for most content and background elements.
+-   **Card Inset (z-0)**: `rgb(230, 228, 217) 0px 0px 0px 1px inset` — Used for cards and input fields to provide a subtle internal border, creating a soft, contained feel.
+-   **Overlay (z-1)**: No explicit shadow, but an elevated stacking context — Used for minor overlays or options panels (e.g., `span.option.mod-dark` from extracted z-index).
+-   **Sidebar Toggle (z-10)**: No explicit shadow, but elevated stacking context — Used for interactive elements that need to appear above main content, like the sidebar toggle button.
+-   **Footer (z-15)**: No explicit shadow, but elevated stacking context — Ensures the footer remains visible at the bottom of the viewport, above other content.
+
+**Shadow Philosophy**: The design system opts for a flat aesthetic, where depth is primarily conveyed through slight background color variations and `1px` inset borders (`rgb(230, 228, 217) 0px 0px 0px 1px inset`). This approach aligns with the minimalist and quiet atmosphere, preventing visual distractions and keeping the focus on content. External shadows are largely avoided, contributing to a clean, paper-like feel.
+
+## 7. Do's and Don'ts
+
+### Do's
+-   **Do** use `background` (`#fffcf0`) as the primary canvas for all page content to maintain the warm, notebook aesthetic.
+-   **Do** ensure all body text uses `text-primary` (`#100f0f`) on `background` (`#fffcf0`) for an excellent contrast ratio of 18.62 (AAA).
+-   **Do** style all standard links with `accent-gold` (`#cc9253`) and an underline to clearly distinguish them from surrounding text.
+-   **Do** apply `4px` border-radius (`radius.md`) to cards and inputs for a consistent soft, friendly appearance.
+-   **Do** use `16px` (`spacing.16`) for padding around interactive elements like buttons to ensure adequate touch targets.
+-   **Do** use `ui-sans-serif` `56px` `400` for `H1` titles to maintain visual hierarchy while keeping a light, airy feel.
+-   **Do** provide `8px` (`spacing.8`) vertical spacing between list items in navigation to improve readability.
+-   **Do** use `primary` (`#5e409d`) for the background of the `Primary Button` to clearly indicate its importance.
+-   **Do** apply `1px` `card-inset` shadow for cards and inputs to provide subtle visual separation.
+-   **Do** ensure interactive elements like buttons and inputs have a `2px` `focus-ring` (`#cecdc3`) for accessibility.
+
+### Don'ts
+-   **Don't** use `text-secondary-muted` (`#b7b5ac`) on `background` (`#fffcf0`); its ratio of 2.0 fails AA and is illegible.
+-   **Don't** introduce `font-family: 'Times New Roman'` as it deviates from the consistent `ui-sans-serif` system.
+-   **Don't** use arbitrary spacing values; stick strictly to the `4px` based `spacing.scale` to maintain visual rhythm.
+-   **Don't** apply external box-shadows to cards; rely on `card-inset` (`rgb(230, 228, 217) 0px 0px 0px 1px inset`) for depth.
+-   **Don't** use `accent-gold` (`#cc9253`) on `surface-tint` (`#e6e4d9`) for body text; its ratio of 3.05 fails AA.
+-   **Don't** use `text-muted` (`#6f6e69`) on `surface-tint` (`#e6e4d9`) for small text; its ratio of 4.47 only passes AA Large.
+-   **Don't** vary `line-height` for body text from `1.5` as it impacts reading comfort for long paragraphs.
+-   **Don't** use `text-primary` (`#100f0f`) on `accent-red` (`#cb3e34`) for small text; its ratio of 3.9 only passes AA Large.
+-   **Don't** use `primary` (`#5e409d`) for text on `background` (`#fffcf0`) as it is reserved for interactive elements.
+-   **Don't** use `accent-orange` (`#bc5215`) for text on `background` (`#fffcf0`) for small text; its ratio of 3.97 only passes AA Large.
+
+## 8. Responsive Behavior *(Suggested — not measured)*
+_Note: breakpoints below are industry-standard recommendations, not measurements from the source. Adjust to the brand's actual media queries when implementing._
+
+-   **Suggested Breakpoints**:
+    -   **Mobile Small** (~375px): Content column stacks; sidebar hidden by default.
+    -   **Mobile Large** (~480px): Typography scale adjusts down; horizontal padding reduces.
+    -   **Tablet** (~750px): Main content area expands; navigation may shift to a drawer.
+    -   **Desktop** (~1024px): Two-column layout with sidebar visible; standard typography.
+    -   **Desktop Large** (~1440px): Layout accommodates wider content and interactive graph.
+-   **Touch Targets**:
+    -   Minimum touch target size for all interactive elements should be `44px` by `44px`.
+    -   Ensure a minimum of `8px` (`spacing.8`) clear space between adjacent touch targets.
+-   **Collapsing Strategy**:
+    -   **Navigation**: The left sidebar navigation collapses into a hamburger menu icon on screens below `750px`.
+    -   **Cards**: Cards maintain their `40px` internal padding but stack vertically on mobile.
+    -   **Typography**: `H1` and `H2` font sizes scale down by `20-30%` on screens below `480px`.
+    -   **Padding**: Horizontal page padding reduces from `48px` to `24px` on mobile devices.
+    -   **Forms**: Search input maintains full width but reduces vertical padding on smaller screens.
+    -   **Interactive Graph**: The interactive graph is hidden or made collapsible on mobile to prioritize content.
+
+## 9. Agent Prompt Guide
+-   **Quick Color Reference**
+    -   `primary`: `#5e409d`
+    -   `primary-hover`: `#4b3382`
+    -   `background`: `#fffcf0`
+    -   `text-primary`: `#100f0f`
+    -   `text-muted`: `#6f6e69`
+    -   `text-secondary-muted`: `#b7b5ac`
+    -   `accent-gold`: `#cc9253`
+    -   `accent-gold-hover`: `#ad8301`
+    -   `accent-orange`: `#bc5215`
+    -   `accent-red`: `#cb3e34`
+    -   `surface-tint`: `#e6e4d9`
+    -   `border`: `#cecdc3`
+    -   `border-dark`: `#7f7f7f`
+    -   `focus-ring`: `#cecdc3`
+-   **Iteration Guide**
+    1.  Always use `primary` (`#5e409d`) for `Primary Button` backgrounds with white text.
+    2.  Ensure `H1` titles use `ui-sans-serif` `56px` `400` with `1.2` line-height.
+    3.  Apply `4px` (`radius.md`) border-radius to all cards and input fields.
+    4.  Utilize `16px` (`spacing.16`) for standard component padding and `40px` (`spacing.40`) for card internal padding.
+    5.  `Standard Link` color is `accent-gold` (`#cc9253`) and must be underlined.
+    6.  Input fields must show a `2px` `focus-ring` (`#cecdc3`) on interaction.
+    7.  Cards should only use the `card-inset` shadow (`rgb(230, 228, 217) 0px 0px 0px 1px inset`).
+    8.  `text-primary` (`#100f0f`) on `background` (`#fffcf0`) is the default text pairing, passing AAA contrast.
+    9.  `text-secondary-muted` (`#b7b5ac`) should never be used on `background` (`#fffcf0`) for critical information due to low contrast.
+    10. All transitions should use `duration-fast` (`150ms`) and `easing-standard` (`ease-in-out`).
+    11. On mobile, the left sidebar navigation collapses into a hamburger menu below `750px`.
+    12. Buttons require explicit `:hover`, `:active`, and `:disabled` states.
